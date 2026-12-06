@@ -1,63 +1,84 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080d2b">
-<title>TVCloud — Your next watch</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#06152e">
+<title>TVCloud</title>
 <style>
-:root{color-scheme:dark;--bg:#070b24;--panel:#111a42;--blue:#48a9ff;--pale:#b9ddff;--white:#f7f9ff}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% 0%,#172d68 0,#080d2b 45%,#050819 100%);color:var(--white);font-family:Arial,Helvetica,sans-serif;min-height:100vh}
-header{display:flex;align-items:center;justify-content:space-between;padding:18px 5%;position:sticky;top:0;background:#080d2bee;backdrop-filter:blur(12px);z-index:5;border-bottom:1px solid #26376d}
-.brand{display:flex;align-items:center;gap:10px;font-size:1.45rem;font-weight:800;color:white;text-decoration:none;letter-spacing:.3px}.brand svg{width:48px;height:38px}
-nav{display:flex;gap:10px}nav button,.pill{border:1px solid #35518c;background:#15234e;color:#dcecff;padding:10px 16px;border-radius:24px;font-weight:700}
-nav button.active,nav button:hover,.pill:hover{background:var(--blue);color:#06102b}
-main{max-width:1150px;margin:auto;padding:25px 5% 70px}
-.hero{padding:55px 0 42px;display:grid;grid-template-columns:1.3fr .7fr;gap:25px;align-items:center}
-.eyebrow{color:var(--pale);font-weight:700;letter-spacing:2px;font-size:.75rem}
-h1{font-size:clamp(2.5rem,7vw,5rem);line-height:1.02;margin:12px 0 18px;max-width:700px}
-h1 span{color:var(--blue)}.intro{font-size:1.1rem;line-height:1.6;color:#c8d5f2;max-width:580px}
-.cloudbox{display:flex;justify-content:center;align-items:center;min-height:190px}.cloudbox svg{width:min(100%,330px);filter:drop-shadow(0 0 24px #298fff66)}
-.searchrow{display:flex;gap:10px;margin:20px 0 38px}.searchrow input{flex:1;min-width:0;padding:15px 18px;border-radius:14px;border:1px solid #354a83;background:#0d1538;color:white;font-size:1rem}.searchrow input::placeholder{color:#9baed6}
-.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:28px 0 18px}.sectionhead h2{font-size:1.7rem;margin:0}.sectionhead p{color:#aebfe5;margin:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:17px}
-.card{background:linear-gradient(160deg,#182653,#0e1637);border:1px solid #293d70;border-radius:15px;overflow:hidden;cursor:pointer;transition:transform .2s,border-color .2s}.card:hover{transform:translateY(-5px);border-color:var(--blue)}
-.poster{height:185px;display:flex;align-items:center;justify-content:center;text-align:center;padding:15px;font-size:1.2rem;font-weight:800;background:linear-gradient(145deg,#2866a8,#17234e 65%,#101735);color:white}.card:nth-child(3n+2) .poster{background:linear-gradient(145deg,#6544a3,#1b2858)}.card:nth-child(3n) .poster{background:linear-gradient(145deg,#168b9a,#14234d)}
-.card h3{font-size:1rem;margin:12px 12px 5px}.card p{font-size:.82rem;color:#afc0e5;margin:0 12px 14px}
-.note{margin-top:35px;padding:18px;border-radius:14px;background:#101a40;border:1px solid #263c72;color:#bdcbed;line-height:1.5}
-footer{text-align:center;padding:24px;color:#8297c5;border-top:1px solid #1e2c58}
-dialog{max-width:440px;width:calc(100% - 32px);border:1px solid #4c83d0;border-radius:18px;background:#101a40;color:white;padding:24px}dialog::backdrop{background:#020515cc}dialog h2{margin-top:0}dialog button{background:var(--blue);border:0;border-radius:20px;padding:10px 18px;font-weight:700;color:#06102b}
-@media(max-width:650px){header{padding:13px 4%;align-items:flex-start;gap:10px;flex-direction:column}nav{width:100%}nav button{flex:1;padding:9px 6px;font-size:.85rem}.hero{grid-template-columns:1fr;padding-top:35px}.cloudbox{min-height:125px}.cloudbox svg{width:190px}.searchrow{margin-bottom:28px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.poster{height:170px}}
+:root{--bg:#06152e;--panel:#0c2345;--blue:#39a9ff;--light:#b9e4ff;--text:#f5f9ff;--muted:#a8bad0}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#123b68 0,#06152e 55%);color:var(--text);font-family:Arial,Helvetica,sans-serif;min-height:100vh}
+header{padding:22px clamp(18px,5vw,64px);display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;border-bottom:1px solid #24476d;background:#06152edb;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:12px;font-size:26px;font-weight:800;letter-spacing:.3px}.brand span{color:var(--blue)}
+.logo{width:48px;height:38px}
+nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:#d9ecff;text-decoration:none;font-weight:700}nav a:hover{color:var(--blue)}
+main{max-width:1200px;margin:auto;padding:34px 22px 70px}
+.hero{padding:32px 0 25px}.eyebrow{color:var(--light);font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:12px}
+h1{font-size:clamp(32px,6vw,54px);margin:10px 0}.hero p{color:var(--muted);max-width:620px;line-height:1.6}
+.search-wrap{display:flex;gap:10px;max-width:650px;margin-top:22px}
+input{width:100%;padding:15px 17px;border-radius:14px;border:1px solid #37618b;background:#0a2040;color:white;font-size:16px;outline:none}
+input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #39a9ff25}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:34px 0 16px}.section-head h2{margin:0;font-size:24px}.section-head small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid #1e4168;border-radius:15px;overflow:hidden;cursor:pointer;transition:transform .18s,border-color .18s}
+.card:hover{transform:translateY(-5px);border-color:var(--blue)}
+.poster{width:100%;aspect-ratio:2/3;object-fit:cover;display:block;background:linear-gradient(145deg,#174d7b,#10213e)}
+.card-info{padding:12px}.card h3{font-size:15px;margin:0 0 6px;line-height:1.3}.meta{font-size:12px;color:var(--muted)}
+.empty{padding:24px;border:1px dashed #37618b;border-radius:14px;color:var(--muted);grid-column:1/-1}
+footer{text-align:center;padding:28px 18px;color:var(--muted);font-size:12px;border-top:1px solid #24476d}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:10;padding:20px;align-items:center;justify-content:center}
+.modal.open{display:flex}.modal-box{max-width:700px;width:100%;background:#0b2141;border:1px solid #37618b;border-radius:18px;overflow:hidden;display:grid;grid-template-columns: minmax(130px,220px) 1fr;position:relative}
+.modal-box img{width:100%;height:100%;object-fit:cover;min-height:300px}.modal-copy{padding:26px}.modal-copy h2{margin:0 0 8px}.modal-copy p{line-height:1.6;color:#c4d4e7}.close{position:absolute;right:12px;top:10px;border:0;background:#06152e;color:white;border-radius:50%;width:34px;height:34px;font-size:22px;cursor:pointer}
+.tag{display:inline-block;padding:5px 9px;background:#123d66;color:#b9e4ff;border-radius:20px;font-size:12px;margin:8px 5px 8px 0}
+@media(max-width:560px){.modal-box{grid-template-columns:1fr;max-height:90vh;overflow:auto}.modal-box img{height:260px;min-height:0}.modal-copy{padding:20px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
 <header>
-<a class="brand" href="#"><svg viewBox="0 0 120 80" fill="none" aria-hidden="true"><path d="M29 62H88c16 0 25-11 25-24S102 14 86 16C78 2 59 0 47 10c-6 5-9 11-10 17C20 25 8 35 8 47s9 15 21 15Z" stroke="#58b5ff" stroke-width="6" stroke-linecap="round"/><path d="M15 43h27l10-12h22l10-12h18M24 56h35l10-12h28" stroke="#b8e3ff" stroke-width="4" stroke-linecap="round"/></svg>TVCloud</a>
-<nav><button class="active" data-filter="all">Home</button><button data-filter="movie">Movies</button><button data-filter="tv">TV Shows</button></nav>
+ <div class="brand">
+  <svg class="logo" viewBox="0 0 100 70" aria-label="TVCloud logo"><path d="M23 54C10 54 5 45 8 34c2-9 10-14 20-13C33 3 55 1 67 15c13-4 27 5 27 19 0 12-9 20-22 20H23Z" fill="none" stroke="#39a9ff" stroke-width="5" stroke-linejoin="round"/><path d="M24 35h52M35 26v18m15-18v18m15-18v18M18 47l8-8m48 8-8-8" stroke="#b9e4ff" stroke-width="2.5" stroke-linecap="round"/></svg>
+  TV<span>Cloud</span>
+ </div>
+ <nav><a href="#movies">Movies</a><a href="#shows">TV Shows</a></nav>
 </header>
 <main>
-<section class="hero"><div><p class="eyebrow">WELCOME TO YOUR ENTERTAINMENT CLOUD</p><h1>Stories worth <span>watching.</span></h1><p class="intro">Discover movies, explore series and find your next favourite story.</p></div><div class="cloudbox"><svg viewBox="0 0 120 80" fill="none"><path d="M29 62H88c16 0 25-11 25-24S102 14 86 16C78 2 59 0 47 10c-6 5-9 11-10 17C20 25 8 35 8 47s9 15 21 15Z" stroke="#278fff" stroke-width="5"/><path d="M15 43h27l10-12h22l10-12h18M24 56h35l10-12h28" stroke="#b8e3ff" stroke-width="3"/></svg></div></section>
-<div class="searchrow"><input id="search" type="search" placeholder="Search movies and shows..." aria-label="Search titles"></div>
-<div class="sectionhead"><h2 id="heading">Featured titles</h2><p>Pick your next watch ✦</p></div>
-<section class="grid" id="catalogue">
-<article class="card" data-type="movie" data-title="The Lion King" data-info="Movie • 1994 • Animation / Adventure"><div class="poster">THE LION KING</div><h3>The Lion King</h3><p>Movie · Animation</p></article>
-<article class="card" data-type="movie" data-title="Finding Nemo" data-info="Movie • 2003 • Animation / Adventure"><div class="poster">FINDING NEMO</div><h3>Finding Nemo</h3><p>Movie · Animation</p></article>
-<article class="card" data-type="movie" data-title="Frozen" data-info="Movie • 2013 • Animation / Musical"><div class="poster">FROZEN</div><h3>Frozen</h3><p>Movie · Musical</p></article>
-<article class="card" data-type="movie" data-title="Toy Story" data-info="Movie • 1995 • Animation / Comedy"><div class="poster">TOY STORY</div><h3>Toy Story</h3><p>Movie · Comedy</p></article>
-<article class="card" data-type="movie" data-title="Moana" data-info="Movie • 2016 • Animation / Adventure"><div class="poster">MOANA</div><h3>Moana</h3><p>Movie · Adventure</p></article>
-<article class="card" data-type="movie" data-title="Encanto" data-info="Movie • 2021 • Animation / Fantasy"><div class="poster">ENCANTO</div><h3>Encanto</h3><p>Movie · Fantasy</p></article>
-<article class="card" data-type="tv" data-title="Bluey" data-info="TV Show • 2018–present • Family / Animation"><div class="poster">BLUEY</div><h3>Bluey</h3><p>TV Show · Family</p></article>
-<article class="card" data-type="tv" data-title="The Mandalorian" data-info="TV Show • 2019–present • Sci-fi / Adventure"><div class="poster">THE MANDALORIAN</div><h3>The Mandalorian</h3><p>TV Show · Sci-fi</p></article>
-</section>
-<div class="note"><b>TVCloud is just getting started!</b><br>This first version uses sample titles. Next, we can connect a movie database so searches can find real films and shows with detailed information.</div>
+ <section class="hero">
+  <div class="eyebrow">Your movie & TV discovery space</div>
+  <h1>Find your next favourite.</h1>
+  <p>Explore movies and shows, discover what they're about, and check their runtimes. Search the sample collection below.</p>
+  <div class="search-wrap"><input id="search" type="search" placeholder="Search movies and TV shows..." aria-label="Search titles"></div>
+ </section>
+ <section id="movies">
+  <div class="section-head"><h2>🎬 Popular Movies</h2><small>Explore the collection</small></div>
+  <div class="grid" id="movieGrid"></div>
+ </section>
+ <section id="shows">
+  <div class="section-head"><h2>📺 TV Shows</h2><small>More shows coming soon</small></div>
+  <div class="grid" id="showGrid"></div>
+ </section>
 </main>
-<footer>☁️ TVCloud · Your next watch starts here</footer>
-<dialog id="details"><h2 id="detail-title"></h2><p id="detail-info"></p><button id="close">Close</button></dialog>
+<footer>TVCloud is a personal discovery project. Poster artwork and film information are shown for identification; TVCloud is not affiliated with or endorsed by any streaming service.</footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="modal-box"><button class="close" id="close" aria-label="Close">×</button><img id="modalPoster" alt=""><div class="modal-copy"><h2 id="modalTitle"></h2><div id="modalMeta"></div><p id="modalDescription"></p></div></div>
+</div>
 <script>
-const cards=[...document.querySelectorAll('.card')], search=document.getElementById('search'), buttons=[...document.querySelectorAll('nav button')];let filter='all';
-function update(){const q=search.value.toLowerCase();cards.forEach(c=>{c.hidden=!( (filter==='all'||c.dataset.type===filter) && c.dataset.title.toLowerCase().includes(q));});}
-search.addEventListener('input',update);buttons.forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;buttons.forEach(x=>x.classList.toggle('active',x===b));document.getElementById('heading').textContent=filter==='all'?'Featured titles':filter==='movie'?'Movies':'TV Shows';update();}));
-cards.forEach(c=>c.addEventListener('click',()=>{document.getElementById('detail-title').textContent=c.dataset.title;document.getElementById('detail-info').textContent=c.dataset.info;document.getElementById('details').showModal();}));
-document.getElementById('close').addEventListener('click',()=>document.getElementById('details').close());
+const titles=[
+ {name:"The Lion King",type:"Movie",year:2019,runtime:"1h 58m",description:"After the death of his father, a young lion prince leaves his kingdom, only to learn the true meaning of responsibility and courage.",poster:"https://image.tmdb.org/t/p/w500/dzBtMocZuJbjLOXvrl4zGYigDzh.jpg"},
+ {name:"Finding Nemo",type:"Movie",year:2003,runtime:"1h 40m",description:"A clownfish crosses the ocean to find his son, meeting unforgettable friends along the way.",poster:"https://image.tmdb.org/t/p/w500/eHuGQ10FUzK1mdOY69wF5pGgEf5.jpg"},
+ {name:"Frozen",type:"Movie",year:2013,runtime:"1h 42m",description:"A fearless princess sets out on a journey to find her sister and end an icy spell.",poster:"https://image.tmdb.org/t/p/w500/kgwjIb2JDHRhNk13lmSXiClFjVk.jpg"},
+ {name:"Toy Story",type:"Movie",year:1995,runtime:"1h 21m",description:"A cowboy toy and a space ranger learn how to get along when a new toy changes their world.",poster:"https://image.tmdb.org/t/p/w500/uXDfjJbdP4ijW5hWSBrPrlKpxab.jpg"},
+ {name:"Moana",type:"Movie",year:2016,runtime:"1h 47m",description:"A brave teenager sails across the ocean to save her island and discover her own identity.",poster:"https://image.tmdb.org/t/p/w500/4JeejGugONLE7aKzp4Z8Z8bcp8U.jpg"},
+ {name:"Encanto",type:"Movie",year:2021,runtime:"1h 42m",description:"A young woman in an extraordinary family discovers that she may be their last hope.",poster:"https://image.tmdb.org/t/p/w500/4j0PNHkMr5ax3IA8tjtxcmPU3QT.jpg"},
+ {name:"The Mandalorian",type:"TV Show",year:2019,runtime:"3 seasons",description:"A lone bounty hunter travels through the outer reaches of the galaxy, far from the authority of the New Republic.",poster:"https://image.tmdb.org/t/p/w500/sWgBv7LV2PRoQgkxwlibdGXKz1S.jpg"},
+ {name:"Bluey",type:"TV Show",year:2018,runtime:"3 seasons",description:"A lovable Blue Heeler puppy turns everyday family life into fun games and adventures.",poster:"https://placehold.co/500x750/123d66/ffffff?text=Bluey"}
+];
+const movieGrid=document.getElementById("movieGrid"),showGrid=document.getElementById("showGrid"),search=document.getElementById("search");
+function card(item){const el=document.createElement("article");el.className="card";el.tabIndex=0;el.innerHTML=`<img class="poster" src="${item.poster}" alt="${item.name} poster" loading="lazy" onerror="this.src='https://placehold.co/500x750/123d66/ffffff?text='+encodeURIComponent('${item.name}')"><div class="card-info"><h3>${item.name}</h3><div class="meta">${item.year} · ${item.type}</div></div>`;el.addEventListener("click",()=>openDetails(item));el.addEventListener("keydown",e=>{if(e.key==="Enter")openDetails(item)});return el}
+function render(){const q=search.value.trim().toLowerCase();const filtered=titles.filter(t=>t.name.toLowerCase().includes(q));movieGrid.innerHTML="";showGrid.innerHTML="";const movies=filtered.filter(t=>t.type==="Movie"),shows=filtered.filter(t=>t.type==="TV Show");movies.forEach(t=>movieGrid.appendChild(card(t)));shows.forEach(t=>showGrid.appendChild(card(t)));if(!movies.length)movieGrid.innerHTML='<div class="empty">No matching movies found.</div>';if(!shows.length)showGrid.innerHTML='<div class="empty">No matching TV shows found.</div>'}
+function openDetails(t){document.getElementById("modalPoster").src=t.poster;document.getElementById("modalPoster").alt=t.name+" poster";document.getElementById("modalTitle").textContent=t.name;document.getElementById("modalMeta").innerHTML=`<span class="tag">${t.type}</span><span class="tag">${t.year}</span><span class="tag">${t.runtime}</span>`;document.getElementById("modalDescription").textContent=t.description;document.getElementById("modal").classList.add("open")}
+function closeModal(){document.getElementById("modal").classList.remove("open")}
+search.addEventListener("input",render);document.getElementById("close").addEventListener("click",closeModal);document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});render();
 </script>
-</body></html>
+</body>
+</html>
